@@ -1,0 +1,45 @@
+# Builds the app, taps through it on a virtual phone and saves screenshots
+# to docs/screenshots/ (for our deck, and to check nothing broke).
+name: Screenshots
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "components/**", "lib/**", "content/**", "scripts/**", ".github/workflows/screenshots.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install --no-audit --no-fund && npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - name: Build (test mode, no Supabase keys)
+        run: npm run build
+      - name: Serve the site at /arena
+        run: |
+          mkdir -p site && cp -r out site/arena
+          nohup python3 -m http.server 8080 -d site > /dev/null 2>&1 &
+          sleep 2
+      - name: Take screenshots
+        run: rm -rf docs/screenshots && node scripts/screenshots.mjs
+      - name: Save screenshots to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update app screenshots [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

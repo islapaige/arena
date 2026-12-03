@@ -1,0 +1,82 @@
+/* Arena colors, taken from our Pinterest board (see DECISIONS.md, section 9). */
+:root {
+  --sand: #F6EBDD;
+  --cream: #FFF8EF;
+  --sunset: #D9622B;
+  --sunset-dark: #B24A1B;
+  --golden: #F2B441;
+  --turquoise: #1E9C97;
+  --turquoise-dark: #13706C;
+  --hibiscus: #E0567F;
+  --bronze: #3A2418;
+  --bronze-soft: #6B4A38;
+  --line: #E8D6C2;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--sand);
+  color: var(--bronze);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-heading), Georgia, serif; font-weight: 600; margin: 0; line-height: 1.15; }
+
+button { font-family: inherit; cursor: pointer; }
+
+a { color: var(--sunset-dark); }
+
+:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
+
+/* The app is a phone-width column, centered on laptops. */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hand { font-family: var(--font-hand), cursive; font-weight: 500; }
+
+.muted { color: var(--bronze-soft); }
+
+.small { font-size: 13px; color: var(--bronze-soft); }
+
+.btn {
+  height: 54px;
+  border-radius: 27px;
+  border: none;
+  background: var(--sunset-dark);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  width: 100%;
+}
+
+.chip-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line);
+  background: var(--cream);
+  color: var(--bronze);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card {
+  background: var(--cream);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(58, 36, 24, 0.06);
+}

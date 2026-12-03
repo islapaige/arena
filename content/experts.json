@@ -1,0 +1,26 @@
+[
+  {
+    "id": "lady-vitality",
+    "placeholder": true,
+    "name": "Lady Vitality",
+    "role": { "es": "Consejos de cuidado del sol", "en": "Sun-care advice" },
+    "quote": {
+      "es": "Aquí va una frase corta de la entrevista con Lady Vitality.",
+      "en": "A short quote from our interview with Lady Vitality goes here."
+    },
+    "photo": "",
+    "video": ""
+  },
+  {
+    "id": "expert-2",
+    "placeholder": true,
+    "name": "Nombre de la experta",
+    "role": { "es": "Dermatóloga, guardavidas o surfista", "en": "Dermatologist, lifeguard or surfer" },
+    "quote": {
+      "es": "Aquí va lo que nos dijo sobre el sol en Osa.",
+      "en": "What they told us about the sun in Osa goes here."
+    },
+    "photo": "",
+    "video": ""
+  }
+]

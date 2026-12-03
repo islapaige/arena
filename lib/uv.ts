@@ -6,6 +6,24 @@ export type HourUV = { hour: number; uv: number };
 export type DayUV = { date: string; max: number; hours: HourUV[] };
 export type Forecast = { days: DayUV[]; nowDate: string; nowHour: number };
 
+// Asks a website, gives up after 12 seconds, and tries one more time before failing.
+// (Beach internet can be slow: better to show "Try again" than to load forever.)
+async function fetchWithRetry(url: string): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      if (!res.ok) throw new Error("status " + res.status);
+      return res;
+    } catch (e) {
+      if (attempt >= 2) throw e;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}
+
 // Keeps a forecast for 10 minutes so switching screens doesn't ask Open-Meteo again.
 const cache = new Map<string, { at: number; data: Forecast }>();
 
@@ -24,8 +42,7 @@ export async function fetchForecast(place: Place): Promise<Forecast> {
     "https://api.open-meteo.com/v1/forecast" +
     `?latitude=${place.lat.toFixed(3)}&longitude=${place.lon.toFixed(3)}` +
     "&hourly=uv_index&daily=uv_index_max&timezone=auto&forecast_days=3";
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("forecast " + res.status);
+  const res = await fetchWithRetry(url);
   const j = (await res.json()) as {
     utc_offset_seconds: number;
     hourly: { time: string[]; uv_index: (number | null)[] };
@@ -53,8 +70,7 @@ export async function searchTowns(name: string, lang: string): Promise<TownResul
   const url =
     "https://geocoding-api.open-meteo.com/v1/search" +
     `?name=${encodeURIComponent(name.trim())}&count=6&language=${lang}&format=json`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("geocoding " + res.status);
+  const res = await fetchWithRetry(url);
   const j = (await res.json()) as {
     results?: { name: string; latitude: number; longitude: number; admin1?: string; country?: string }[];
   };

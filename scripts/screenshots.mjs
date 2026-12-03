@@ -21,6 +21,32 @@ const context = await browser.newContext({
 const page = await context.newPage();
 page.on("pageerror", (e) => console.log("PAGE ERROR:", e.message));
 
+// Use the real Open-Meteo answer; if it's too slow from GitHub's computers,
+// fall back to a typical Osa day so the screenshots still work.
+function sampleForecast() {
+  const uv = [0,0,0,0,0,0,0.05,0.7,2.05,4.6,6.4,7.55,8.3,7.4,6.05,4.1,2.1,0.55,0,0,0,0,0,0];
+  const days = [0, 1, 2].map((k) => {
+    const d = new Date(Date.now() - 6 * 3600e3 + k * 864e5);
+    return d.toISOString().slice(0, 10);
+  });
+  return {
+    utc_offset_seconds: -21600,
+    hourly: { time: days.flatMap((d) => uv.map((_, h) => `${d}T${String(h).padStart(2, "0")}:00`)), uv_index: days.flatMap(() => uv) },
+    daily: { time: days, uv_index_max: days.map(() => Math.max(...uv)) },
+  };
+}
+await page.route("https://api.open-meteo.com/**", async (route) => {
+  try {
+    const resp = await route.fetch({ timeout: 10000 });
+    if (!resp.ok()) throw new Error("status " + resp.status());
+    await route.fulfill({ response: resp });
+    console.log("Open-Meteo: real data");
+  } catch {
+    await route.fulfill({ json: sampleForecast() });
+    console.log("Open-Meteo: too slow, used sample day");
+  }
+});
+
 let n = 0;
 async function shot(name, full = true) {
   n++;

@@ -46,18 +46,18 @@ What we agreed to build for the Hecho en Osa hackathon (demo day: **Dec 12**).
 
 ## 4. UV forecast
 
-- 💡 First time: "Use my location?" If no, you **type a town**. The town is saved **only on your phone**.
-- 💡 **Today hour by hour**, plus a **Tomorrow** tab.
+- ✅ First time: "Use my location?" If no, you **type a town**. The town is saved **only on your phone**.
+- ✅ **3 days, hour by hour:** tabs for Today · Tomorrow · the day after.
 - 💡 Data comes from **Open-Meteo** (free, no key).
 
-## 5. Home page (top to bottom)
+## 5. Home page (top to bottom) ✅
 
-1. 💡 "Hola, [first name]!" + your town
-2. 💡 **UV right now**: big number, color, one line of advice. **UV 8+ = "Stay in the shade."**
-3. 💡 Hour-by-hour UV chart you can tap
-4. 💡 **"Plan my beach day"** button
-5. 💡 **Expert interviews** (section 8)
-6. 💡 Small line: "Not medical advice."
+1. "Hola, [first name]!" + your town
+2. **UV right now**: big number, color, one line of advice. **UV 8+ = "Stay in the shade."**
+3. Hour-by-hour UV chart you can tap
+4. **"Plan my beach day"** button
+5. **Expert interviews** (section 8)
+6. Small line: "Not medical advice."
 
 ## 6. The sun plan (the heart of the app)
 
@@ -78,6 +78,7 @@ What we agreed to build for the Hecho en Osa hackathon (demo day: **Dec 12**).
 5. Round to 5 minutes. Under 5 minutes → shade instead. Never more than 30 minutes in a row.
 6. The day repeats this pattern: **sun → shade 20 min → pool or sea 20 min → …**
 7. **Sunscreen:** before the first sun block, every 2 hours, and after every swim.
+8. ✅ Reminders appear **inside the plan** (e.g. "9:00 — reapply sunscreen"), not as phone notifications.
 
 **Worked example:** skin type 2, UV 4 at 9:00, goal "Light glow", no burns yet → 10 × 1 × 0.75 = 7.5 → **10 minutes of sun**, then 20 minutes of shade, then 20 minutes in the pool.
 
@@ -120,7 +121,7 @@ From our Pinterest photos: **golden-hour sunsets, turquoise water, warm sand, co
 ## 10. If we run out of time (cut in this order)
 
 1. Expert **videos** (keep the quotes)
-2. The **Tomorrow** tab
+2. The **extra forecast days** (keep Today)
 3. The **burn calendar** (keep the log itself)
 4. **English** (keep Spanish)
 5. "Use my location" (keep typing a town)

@@ -3,8 +3,7 @@
 > Kept up to date after every build step, so it always matches the real code.
 > Each section is written to fit on one slide.
 >
-> **Status (Dec 3):** all 8 build steps are coded: setup, live UV, quiz, plan, login, burn log, experts, polish.
-> Login uses **test mode** (saved on the phone) until the Supabase keys are added. See section 7.
+> **Status (Dec 4):** all 8 build steps are coded and live. Login and saving use **Supabase** (tested: sign up → quiz → log out → log in → data still there; delete account works).
 
 ---
 
@@ -124,7 +123,7 @@ The code is in `lib/plan.ts`.
 - **Row Level Security:** a database rule so each person can only read and change their own rows.
 - **"Delete my account and data"** erases everything at once.
 - **Keys are never in the code.** They live in GitHub Actions secrets.
-- **Test mode:** until Supabase is connected, accounts are saved only on the phone, and a banner says so.
+- **Test mode (backup):** if the Supabase keys are ever missing, the app saves only on the phone and shows a banner.
 
 ---
 

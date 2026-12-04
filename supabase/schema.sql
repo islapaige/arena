@@ -38,6 +38,12 @@ create policy "own logs: add"    on public.burn_logs for insert with check (auth
 create policy "own logs: change" on public.burn_logs for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy "own logs: delete" on public.burn_logs for delete using (auth.uid() = user_id);
 
+-- 3b. Let signed-in users reach the tables at all. (Newer Supabase projects lock new tables
+--     completely; Row Level Security above still limits each person to their own rows.)
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.burn_logs to authenticated;
+
 -- 4. When someone signs up, create their profile with the first name they typed.
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$

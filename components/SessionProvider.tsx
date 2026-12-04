@@ -27,9 +27,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     const s = getStore();
     setStore(s);
+    let u: User | null = null;
     try {
-      const u = await s.getUser();
-      setUser(u);
+      u = await s.getUser();
+    } catch {
+      u = null;
+    }
+    setUser(u);
+    try {
       if (u) {
         const [p, l] = await Promise.all([s.getProfile(), s.getLogs()]);
         setProfile(p);
@@ -38,8 +43,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setProfile(null);
         setLogs([]);
       }
-    } catch {
-      setUser(null);
+    } catch (e) {
+      // Signed in, but the data couldn't be read: keep the person signed in
+      // (the quiz or log screen will show the error when saving).
+      console.error("Arena: could not load profile", e);
       setProfile(null);
       setLogs([]);
     } finally {

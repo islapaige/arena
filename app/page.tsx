@@ -102,7 +102,7 @@ export default function Home() {
                   {t.backToNow}
                 </button>
               )}
-              <UVChart hours={day.hours} selected={Math.floor(atMin / 60)} onSelect={setHour} />
+              <UVChart hours={day.hours} selected={Math.round(atMin / 60)} onSelect={setHour} />
 
               <Link href="/plan/" className="plan-cta">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

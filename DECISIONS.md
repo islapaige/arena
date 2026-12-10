@@ -42,7 +42,7 @@ What we agreed to build for the Hecho en Osa hackathon (demo day: **Dec 12**).
 |---|---|---|---|---|---|---|
 | Skin type | 1 | 2 | 3 | 4 | 5 | 6 |
 
-(Profiles saved before Dec 10 have 5 answers and keep the old table: 0–3, 4–7, 8–11, 12–14, 15–17, 18–19.)
+The database is unchanged: it stores the **skin type** and the **5 original answers**. The skin-tone pick is used to work out the skin type but isn't stored by itself.
 
 - ✅ **Burning wins:** "Always burn" = type 2 at most. "Usually burn" = type 3 at most.
 - ✅ You can **retake** the quiz anytime. You **can't pick** a skin type yourself.

@@ -55,7 +55,7 @@ flowchart TD
 | `id` | `a1b2…` | Links the row to the login |
 | `first_name` | `Ceci` | "¡Hola, Ceci!" on the home page |
 | `skin_type` | `2` | The plan's starting point |
-| `quiz_answers` | `[2, 0, 1, 1, 2, 1]` | The 6 quiz answers (tone chart first), so we can explain or recalculate the skin type |
+| `quiz_answers` | `[0, 1, 1, 2, 1]` | The 5 behavior answers, so we can explain the skin type (the skin-tone pick counts toward the skin type but isn't stored) |
 | `created_at` | `2026-12-03` | Added automatically |
 
 **Table `burn_logs`**: one row per person per beach day

@@ -30,11 +30,14 @@ export default function Quiz() {
       setStep(step + 1);
       return;
     }
-    const type = skinTypeFrom(next);
+    const type = skinTypeFrom(next); // uses all 6 answers, including the skin-tone chart
+    // The database keeps exactly 5 answers (the original questions), so the
+    // skin-tone pick is used for the skin type but not stored on its own.
+    const saved = next.filter((_, i) => QUESTIONS[i].id !== "tone");
     setBusy(true);
     setMsg("");
     try {
-      await store.saveQuiz(next, type);
+      await store.saveQuiz(saved, type);
       await refresh();
       setResult(type);
       setStep(total);

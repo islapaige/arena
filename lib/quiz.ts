@@ -88,7 +88,7 @@ export const QUESTIONS: QuizQuestion[] = [
 ];
 
 // Points (0–24) → skin type 1–6, with "burning wins" caps. See DECISIONS.md, section 3.
-// Older profiles have 5 answers (no skin-tone question): they use the old table (0–19).
+// With only the 5 original answers (what the database stores), the old table (0–19) is used.
 export function skinTypeFrom(answers: number[]): number {
   const total = answers.reduce((s, p) => s + p, 0);
   const withTone = answers.length === QUESTIONS.length;

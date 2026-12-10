@@ -37,7 +37,7 @@ export default function Plan() {
   }
 
   // arrival time: "now" (today only, rounded up to 15 min) or a chosen hour
-  const nowMin = forecast ? Math.ceil((forecast.nowHour * 60 + new Date().getMinutes()) / 15) * 15 : 8 * 60;
+  const nowMin = forecast ? Math.ceil((forecast.nowHour * 60 + forecast.nowMinute) / 15) * 15 : 8 * 60;
   const isToday = dayIdx === 0;
   const startOptions: (number | "now")[] = isToday ? ["now"] : [];
   for (let h = 6; h <= 16; h++) if (!isToday || h * 60 > nowMin) startOptions.push(h * 60);
@@ -147,12 +147,12 @@ export default function Plan() {
 }
 
 const LOOK: Record<Step["kind"], { bg: string; ink: string; icon: string }> = {
-  sunscreen: { bg: "#F8DED3", ink: "#6E2610", icon: "SPF" },
-  sun: { bg: "#F7D28B", ink: "#3A2418", icon: "☀" },
-  shade: { bg: "#DDF1EE", ink: "#0E4F4C", icon: "☂" },
-  pool: { bg: "#BFE3F0", ink: "#0F3F55", icon: "≈" },
-  free: { bg: "#EFE4D6", ink: "#3A2418", icon: "·" },
-  end: { bg: "#F2B441", ink: "#3A2418", icon: "◐" },
+  sunscreen: { bg: "#FDE3DD", ink: "#8A2218", icon: "SPF" },
+  sun: { bg: "#FBE3A2", ink: "#3D2320", icon: "☀" },
+  shade: { bg: "#E3F6F4", ink: "#157873", icon: "☂" },
+  pool: { bg: "#CDEFF5", ink: "#155A6B", icon: "≈" },
+  free: { bg: "#F6EEEA", ink: "#3D2320", icon: "·" },
+  end: { bg: "#F5C451", ink: "#3D2320", icon: "◐" },
 };
 
 function StepRow({ s, t }: { s: Step; t: Words }) {

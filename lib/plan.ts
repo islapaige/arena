@@ -1,7 +1,7 @@
 // The heart of Arena: turns skin type + UV + time + goal + burn log into a day plan.
 // The rule is explained in DECISIONS.md (section 6) and SYSTEM_DESIGN.md (section 5).
 
-import type { HourUV } from "./uv";
+import { uvAtMinute, type HourUV } from "./uv";
 
 export type Goal = 0 | 1 | 2; // 0 = just protect, 1 = light glow, 2 = some color
 export type BurnResult = "fine" | "pink" | "red" | "painful";
@@ -72,7 +72,7 @@ export function buildPlan(input: PlanInput): Step[] {
   const { skinType, hours, start, duration, goal, logs } = input;
   const { factor, blocked } = burnAdjust(logs);
   const end = start + duration;
-  const uvAt = (t: number) => hours.find((h) => h.hour === Math.floor(t / 60))?.uv ?? 0;
+  const uvAt = (t: number) => uvAtMinute(hours, t); // UV at that exact minute
   const steps: Step[] = [];
   const push = (s: Step) => {
     const last = steps[steps.length - 1];
@@ -88,7 +88,7 @@ export function buildPlan(input: PlanInput): Step[] {
 
   while (t < end) {
     const uv = uvAt(t);
-    const hourEnd = (Math.floor(t / 60) + 1) * 60;
+    const hourEnd = (Math.floor(t / 15) + 1) * 15; // check the UV again every 15 minutes
 
     if (Math.round(uv) === 0) {
       const h = Math.floor(t / 60);

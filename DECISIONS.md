@@ -24,10 +24,11 @@ What we agreed to build for the Hecho en Osa hackathon (demo day: **Dec 12**).
 
 ## 3. Skin quiz
 
-- ✅ Five questions. Each answer scores 0 (burns most) to 4 (burns least).
+- ✅ **Six questions** (Dec 10: a skin-tone chart was added first). Each answer scores 0 (burns most) up to 4 or 5 (burns least).
 
 | | Question | Answers (points) |
 |---|---|---|
+| 0 | **Skin-tone chart** (pick the closest of 6 tones, inside of your arm) | Very light 0 · Light 1 · Medium 2 · Olive/tan 3 · Brown 4 · Deep brown 5 |
 | A | 30 minutes in the sun without sunscreen? | Always burn 0 · Usually burn 1 · Sometimes 2 · Rarely 3 · Never 4 |
 | B | Do you tan? | Never, I just burn 0 · A little 1 · Medium 2 · Easily and deeply 3 · My skin is already deep brown 4 |
 | C | Natural hair color? | Red 0 · Blonde 1 · Light brown 2 · Dark brown 3 · Black 4 |
@@ -37,9 +38,11 @@ What we agreed to build for the Hecho en Osa hackathon (demo day: **Dec 12**).
 - ✅ The eye-color answers show **real eye colors** (blue, grey, green, hazel, browns), not just skin tones.
 - ✅ **Points → skin type** (may revisit later):
 
-| Points | 0–3 | 4–7 | 8–11 | 12–14 | 15–17 | 18–19 |
+| Points (0–24) | 0–4 | 5–9 | 10–13 | 14–17 | 18–21 | 22–24 |
 |---|---|---|---|---|---|---|
 | Skin type | 1 | 2 | 3 | 4 | 5 | 6 |
+
+(Profiles saved before Dec 10 have 5 answers and keep the old table: 0–3, 4–7, 8–11, 12–14, 15–17, 18–19.)
 
 - ✅ **Burning wins:** "Always burn" = type 2 at most. "Usually burn" = type 3 at most.
 - ✅ You can **retake** the quiz anytime. You **can't pick** a skin type yourself.
@@ -101,22 +104,22 @@ What we agreed to build for the Hecho en Osa hackathon (demo day: **Dec 12**).
 - 💡 On the home page: a row of cards you swipe sideways. Tap a card to see the full quote and the video.
 - 💡 Placeholder cards until we have real interviews. First real one: **Lady Vitality**.
 
-## 9. Look and feel
+## 9. Look and feel (updated Dec 10)
 
-From our Pinterest photos: **golden-hour sunsets, turquoise water, warm sand, coconuts, pineapple, papaya, hibiscus, friends together, faded film-camera photos.**
-
-- 💡 **Colors:**
-  - Sand `#F6EBDD` (background)
-  - Cream `#FFF8EF` (cards)
-  - Sunset orange `#D9622B` (buttons)
-  - Golden `#F2B441` (highlights)
-  - Turquoise `#1E9C97` (water, pool, shade)
-  - Hibiscus pink `#E0567F` (small accents)
-  - Deep bronze `#3A2418` (text)
-- 💡 **Fonts:** a soft serif for headings (Fraunces), a clean font for text (DM Sans), and a **handwritten font** for little touches like "dolce vita" (Caveat).
-- 💡 **Mood:** warm, playful, a little nostalgic. Rounded corners, soft shadows, a light film-grain texture.
-- 💡 **Pictures:** our own simple drawings (sun, waves, fruit, shells), **not** the Pinterest photos, because those belong to other people.
-- 💡 **Safety choice:** our board has lots of deep tans and tan lines. The app shows the **beach, sunsets and fruit instead of tanned bodies**, so it never looks like it promises a tan.
+- ✅ **Logo:** our coral clothesline drawing (bikinis on a line). It's also the **favicon** (the little tab icon), zoomed in on the bikini top.
+- ✅ **New look, from our Pinterest board:** clean white pages like Pinterest, turquoise bikinis, hibiscus pink, pineapple, film-camera photos.
+- **Colors:**
+  - Shell white `#FFFAF7` (background) · White `#FFFFFF` (cards)
+  - Logo coral `#DE5046` · Button coral `#C2392F`
+  - Blush `#FDE8E2` · Hibiscus pink `#EE6F9F`
+  - Bikini turquoise `#5CCBC6` (dark `#157873` for text)
+  - Pineapple `#F5C451`
+  - Text `#3D2320`
+- **Fonts:** DM Serif Display (headings, magazine style) · Outfit (text) · Caveat (handwritten touches).
+- **Details:** polaroid-style expert cards (white frame, slightly tilted), a light film-grain texture, rounded pill buttons.
+- ✅ **Times** use am/pm (3:45 pm), never 24-hour time.
+- ✅ **UV to the minute:** the home screen shows "UV right now · 3:47 pm". Open-Meteo gives one number per hour, so the app draws a straight line between hours to estimate each minute. The plan checks the UV every 15 minutes.
+- **Safety choice:** the app shows the beach, sunsets and fruit, not tanned bodies, so it never looks like it promises a tan.
 
 ## 10. If we run out of time (cut in this order)
 

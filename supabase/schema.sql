@@ -6,7 +6,7 @@ create table if not exists public.profiles (
   id           uuid primary key references auth.users (id) on delete cascade,
   first_name   text not null default '' check (char_length(first_name) <= 40),
   skin_type    smallint check (skin_type between 1 and 6),
-  quiz_answers smallint[] check (quiz_answers is null or cardinality(quiz_answers) = 5),
+  quiz_answers smallint[] check (quiz_answers is null or cardinality(quiz_answers) between 5 and 6),
   created_at   timestamptz not null default now()
 );
 
@@ -19,6 +19,11 @@ create table if not exists public.burn_logs (
   created_at timestamptz not null default now(),
   unique (user_id, day)
 );
+
+-- 2b. (Dec 10) The quiz now has 6 questions (skin-tone chart added). Allow 5 or 6 answers.
+alter table public.profiles drop constraint if exists profiles_quiz_answers_check;
+alter table public.profiles add constraint profiles_quiz_answers_check
+  check (quiz_answers is null or cardinality(quiz_answers) between 5 and 6);
 
 -- 3. Row Level Security: each person can only see and change their own rows.
 alter table public.profiles  enable row level security;

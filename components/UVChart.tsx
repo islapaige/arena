@@ -1,5 +1,6 @@
 "use client";
 
+import { fmtTime } from "@/lib/plan";
 import { uvLevel, type HourUV } from "@/lib/uv";
 import { useLang } from "./LanguageProvider";
 
@@ -24,7 +25,7 @@ export function UVChart({ hours, selected, onSelect }: { hours: HourUV[]; select
               key={h.hour}
               className={on ? "bar on" : "bar"}
               onClick={() => onSelect(h.hour)}
-              aria-label={`${t.uvAt} ${h.hour}:00: ${Math.round(h.uv)}`}
+              aria-label={`${t.uvAt} ${fmtTime(h.hour * 60)}: ${Math.round(h.uv)}`}
               aria-pressed={on}
             >
               <span className="bar-v">{Math.round(h.uv)}</span>

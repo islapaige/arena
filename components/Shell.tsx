@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useLang } from "./LanguageProvider";
 import { useSession } from "./SessionProvider";
+import { Logo } from "./Logo";
 
 // The frame around every signed-in screen: content + bottom tabs.
 export function Shell({ children, nav = true }: { children: ReactNode; nav?: boolean }) {
@@ -23,6 +24,10 @@ export function Shell({ children, nav = true }: { children: ReactNode; nav?: boo
   return (
     <div className="shell">
       <main className="app">
+        <div className="brand" aria-hidden="true">
+          <Logo width={74} />
+          <span>Arena</span>
+        </div>
         {store?.mode === "phone" && <p className="banner">{t.phoneMode}</p>}
         {children}
       </main>

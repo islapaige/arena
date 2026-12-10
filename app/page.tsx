@@ -9,7 +9,8 @@ import { useGuard } from "@/components/SessionProvider";
 import { Loading, Shell } from "@/components/Shell";
 import { UVChart } from "@/components/UVChart";
 import { dayLabel, useForecast } from "@/lib/useForecast";
-import { uvLevel } from "@/lib/uv";
+import { fmtTime } from "@/lib/plan";
+import { uvAtMinute, uvLevel } from "@/lib/uv";
 import type { Words } from "@/lib/i18n";
 
 // Home: hello, UV right now, hour-by-hour chart, plan button, expert interviews.
@@ -18,19 +19,22 @@ export default function Home() {
   const { ready, profile } = useGuard("quiz");
   const { place, setPlace, placeLoaded, forecast, error, retry } = useForecast();
   const [dayIdx, setDayIdx] = useState(0);
-  const [hour, setHour] = useState(12);
+  const [hour, setHour] = useState<number | "now">("now");
   const [picking, setPicking] = useState(false);
 
-  // start on "now" for today, noon for other days
+  // start on "right now" for today, noon for other days
   useEffect(() => {
     if (!forecast) return;
-    setHour(dayIdx === 0 ? Math.min(18, Math.max(6, forecast.nowHour)) : 12);
+    setHour(dayIdx === 0 ? "now" : 12);
   }, [forecast, dayIdx]);
 
   if (!ready || !placeLoaded) return <Loading />;
 
   const day = forecast?.days[dayIdx];
-  const uv = day?.hours.find((h) => h.hour === hour)?.uv ?? 0;
+  const nowMin = forecast ? forecast.nowHour * 60 + forecast.nowMinute : 12 * 60;
+  const isNow = hour === "now" && dayIdx === 0;
+  const atMin = isNow ? nowMin : (hour === "now" ? 12 : hour) * 60;
+  const uv = day ? uvAtMinute(day.hours, atMin) : 0;
   const lvl = uvLevel(uv);
 
   return (
@@ -81,7 +85,7 @@ export default function Home() {
 
               <section className="uv-card" style={{ background: lvl.bg, color: lvl.ink }} aria-live="polite">
                 <span style={{ fontSize: 14, fontWeight: 600 }}>
-                  {t.uvAt} {hour}:00
+                  {isNow ? `${t.uvNow} · ${fmtTime(atMin)}` : `${t.uvAt} ${fmtTime(atMin)}`}
                 </span>
                 <div className="row" style={{ alignItems: "baseline", gap: 12 }}>
                   <span className="uv-num">{Math.round(uv)}</span>
@@ -93,7 +97,12 @@ export default function Home() {
                 </span>
               </section>
 
-              <UVChart hours={day.hours} selected={hour} onSelect={setHour} />
+              {dayIdx === 0 && !isNow && (
+                <button className="link-btn" style={{ alignSelf: "flex-start", padding: 0, marginTop: -8 }} onClick={() => setHour("now")}>
+                  {t.backToNow}
+                </button>
+              )}
+              <UVChart hours={day.hours} selected={Math.floor(atMin / 60)} onSelect={setHour} />
 
               <Link href="/plan/" className="plan-cta">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

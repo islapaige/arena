@@ -5,13 +5,27 @@ import type { Lang } from "./i18n";
 
 type T = Record<Lang, string>;
 export type QuizOption = { label: T; points: number; swatch: string };
-export type QuizQuestion = { id: string; title: T; help: T; options: QuizOption[] };
+export type QuizQuestion = { id: string; title: T; help: T; options: QuizOption[]; chart?: boolean };
 
-const skin = ["#F7E1D3", "#EFCDB0", "#DDB08C", "#C08A63", "#8E5F3F", "#5E3B26"];
+const skin = ["#F6E0D3", "#EBC5A6", "#D6A27C", "#B47850", "#875234", "#583421"];
 const hair = { red: "#B5482A", blonde: "#E6C77A", lightBrown: "#A0703F", darkBrown: "#5A3A22", black: "#1F1A17" };
 const eyes = { blueGrey: "#7FA7C9", greenHazel: "#7E9A55", lightBrown: "#A87A44", darkBrown: "#5C3A1E", veryDark: "#2E1D12" };
 
 export const QUESTIONS: QuizQuestion[] = [
+  {
+    id: "tone",
+    chart: true,
+    title: { es: "¿Cuál se parece más a tu tono de piel?", en: "Which one looks most like your skin tone?" },
+    help: { es: "Mira la parte de adentro de tu brazo, donde casi no le da el sol.", en: "Look at the inside of your arm, where the sun rarely reaches." },
+    options: [
+      { label: { es: "Muy clara", en: "Very light" }, points: 0, swatch: skin[0] },
+      { label: { es: "Clara", en: "Light" }, points: 1, swatch: skin[1] },
+      { label: { es: "Media", en: "Medium" }, points: 2, swatch: skin[2] },
+      { label: { es: "Trigueña", en: "Olive / tan" }, points: 3, swatch: skin[3] },
+      { label: { es: "Morena", en: "Brown" }, points: 4, swatch: skin[4] },
+      { label: { es: "Muy morena", en: "Deep brown" }, points: 5, swatch: skin[5] },
+    ],
+  },
   {
     id: "burn",
     title: { es: "¿Qué te pasa después de 30 minutos al sol sin bloqueador?", en: "What happens after 30 minutes in the sun without sunscreen?" },
@@ -73,11 +87,15 @@ export const QUESTIONS: QuizQuestion[] = [
   },
 ];
 
-// Points (0–19) → skin type 1–6, with "burning wins" caps.
+// Points (0–24) → skin type 1–6, with "burning wins" caps. See DECISIONS.md, section 3.
+// Older profiles have 5 answers (no skin-tone question): they use the old table (0–19).
 export function skinTypeFrom(answers: number[]): number {
   const total = answers.reduce((s, p) => s + p, 0);
-  let type = total <= 3 ? 1 : total <= 7 ? 2 : total <= 11 ? 3 : total <= 14 ? 4 : total <= 17 ? 5 : 6;
-  const burn = answers[0];
+  const withTone = answers.length === QUESTIONS.length;
+  const bands = withTone ? [4, 9, 13, 17, 21] : [3, 7, 11, 14, 17]; // highest points for types 1..5
+  let type = 6;
+  for (let i = 0; i < bands.length; i++) if (total <= bands[i]) { type = i + 1; break; }
+  const burn = answers[withTone ? QUESTIONS.findIndex((q) => q.id === "burn") : 0];
   if (burn === 0) type = Math.min(type, 2); // "I always burn" → type 2 at most
   if (burn === 1) type = Math.min(type, 3); // "I usually burn" → type 3 at most
   return type;

@@ -4,7 +4,7 @@
 export type Place = { name: string; lat: number; lon: number };
 export type HourUV = { hour: number; uv: number };
 export type DayUV = { date: string; max: number; hours: HourUV[] };
-export type Forecast = { days: DayUV[]; nowDate: string; nowHour: number };
+export type Forecast = { days: DayUV[]; nowDate: string; nowHour: number; nowMinute: number };
 
 // Asks a website, gives up after 12 seconds, and tries one more time before failing.
 // (Beach internet can be slow: better to show "Try again" than to load forever.)
@@ -60,7 +60,18 @@ export async function fetchForecast(place: Place): Promise<Forecast> {
   const local = new Date(Date.now() + j.utc_offset_seconds * 1000);
   const nowDate = local.toISOString().slice(0, 10);
   const nowHour = local.getUTCHours();
-  return { days, nowDate, nowHour };
+  const nowMinute = local.getUTCMinutes();
+  return { days, nowDate, nowHour, nowMinute };
+}
+
+// UV at an exact time of day (minutes after midnight), not just on the hour:
+// Open-Meteo gives one value per hour, so we draw a straight line between them.
+// Example: UV 6 at 10:00 and UV 8 at 11:00 → UV 7 at 10:30.
+export function uvAtMinute(hours: HourUV[], minuteOfDay: number): number {
+  const h = Math.floor(minuteOfDay / 60);
+  const a = hours.find((x) => x.hour === h)?.uv ?? 0;
+  const b = hours.find((x) => x.hour === h + 1)?.uv ?? a;
+  return a + (b - a) * ((minuteOfDay % 60) / 60);
 }
 
 export type TownResult = Place & { detail: string };
@@ -87,11 +98,11 @@ export type UVLevel = { key: "low" | "moderate" | "high" | "veryHigh" | "extreme
 // Standard UV index bands, in Arena colors.
 export function uvLevel(uv: number): UVLevel {
   const u = Math.round(uv);
-  if (u >= 11) return { key: "extreme", bg: "#7C3A5C", ink: "#FFFFFF" };
-  if (u >= 8) return { key: "veryHigh", bg: "#B24A1B", ink: "#FFFFFF" };
-  if (u >= 6) return { key: "high", bg: "#E58A3C", ink: "#3A2418" };
-  if (u >= 3) return { key: "moderate", bg: "#F2B441", ink: "#3A2418" };
-  return { key: "low", bg: "#9ED3CB", ink: "#3A2418" };
+  if (u >= 11) return { key: "extreme", bg: "#8E2F5E", ink: "#FFFFFF" };
+  if (u >= 8) return { key: "veryHigh", bg: "#C2392F", ink: "#FFFFFF" };
+  if (u >= 6) return { key: "high", bg: "#F39A6B", ink: "#3D2320" };
+  if (u >= 3) return { key: "moderate", bg: "#F5C451", ink: "#3D2320" };
+  return { key: "low", bg: "#8FD9D3", ink: "#3D2320" };
 }
 
 // ---- The chosen place is saved only on this phone (never in the database).

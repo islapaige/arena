@@ -56,7 +56,7 @@ export default function Profile() {
             <span
               style={{
                 width: 56, height: 56, borderRadius: "50%", background: SKIN_TONES[type - 1], display: "flex", alignItems: "center",
-                justifyContent: "center", fontFamily: "var(--font-heading), serif", fontWeight: 600, fontSize: 26, color: type >= 5 ? "#fff" : "var(--bronze)",
+                justifyContent: "center", fontFamily: "var(--font-heading), serif", fontWeight: 400, fontSize: 26, color: type >= 5 ? "#fff" : "var(--bronze)",
               }}
             >
               {type}
@@ -86,7 +86,7 @@ export default function Profile() {
       </button>
 
       {!confirming ? (
-        <button className="link-btn" style={{ color: "#8E2A12" }} onClick={() => setConfirming(true)}>
+        <button className="link-btn" style={{ color: "#8A2218" }} onClick={() => setConfirming(true)}>
           {t.profileDelete}
         </button>
       ) : (

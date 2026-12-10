@@ -80,6 +80,23 @@ export default function Quiz() {
             <h1>{q.title[lang]}</h1>
             <p className="muted">{q.help[lang]}</p>
           </div>
+          {q.chart ? (
+            <ul className="tone-chart">
+              {q.options.map((o) => (
+                <li key={o.points}>
+                  <button
+                    className={answers[step] === o.points ? "tone on" : "tone"}
+                    onClick={() => choose(o.points)}
+                    disabled={busy}
+                    aria-pressed={answers[step] === o.points}
+                  >
+                    <span className="tone-swatch" style={{ background: o.swatch }} />
+                    <span>{o.label[lang]}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
           <ul className="list">
             {q.options.map((o) => (
               <li key={o.points + o.label.en}>
@@ -94,6 +111,7 @@ export default function Quiz() {
               </li>
             ))}
           </ul>
+          )}
           {msg && <p className="warn">{msg}</p>}
           <p className="small" style={{ marginTop: "auto" }}>
             {t.quizSkinNote}
@@ -109,7 +127,7 @@ export default function Quiz() {
                 boxShadow: "0 8px 24px rgba(58,36,24,.15)", display: "flex", alignItems: "center", justifyContent: "center",
               }}
             >
-              <span style={{ fontFamily: "var(--font-heading), serif", fontWeight: 600, fontSize: 64, color: result >= 5 ? "#fff" : "var(--bronze)" }}>{result}</span>
+              <span style={{ fontFamily: "var(--font-heading), serif", fontWeight: 400, fontSize: 64, color: result >= 5 ? "#fff" : "var(--bronze)" }}>{result}</span>
             </div>
             <h1>{SKIN_TYPES[result - 1].name[lang]}</h1>
             <p className="muted" style={{ fontSize: 17, maxWidth: 320 }}>

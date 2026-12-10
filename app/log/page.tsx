@@ -8,7 +8,7 @@ import { errorText } from "@/lib/errors";
 import { burnAdjust, type BurnResult } from "@/lib/plan";
 import { todayISO } from "@/lib/store";
 
-const COLORS: Record<BurnResult, string> = { fine: "#9ED3CB", pink: "#F2B9A0", red: "#D9622B", painful: "#8E2A12" };
+const COLORS: Record<BurnResult, string> = { fine: "#8FD9D3", pink: "#F7B9C9", red: "#DE5046", painful: "#8A2218" };
 
 // Burn log: how did your skin do? It changes your next plan.
 export default function Log() {

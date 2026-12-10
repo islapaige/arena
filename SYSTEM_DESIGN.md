@@ -35,7 +35,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A["Sign up<br/>first name, email, password"] --> B["Skin quiz<br/>5 questions"]
+    A["Sign up<br/>first name, email, password"] --> B["Skin quiz<br/>skin-tone chart + 5 questions"]
     B --> C["Skin type 1–6"]
     C --> D["Home<br/>UV now + 3 days hour by hour"]
     D --> E["Plan my beach day<br/>sun / shade / pool / sunscreen"]
@@ -55,7 +55,7 @@ flowchart TD
 | `id` | `a1b2…` | Links the row to the login |
 | `first_name` | `Ceci` | "¡Hola, Ceci!" on the home page |
 | `skin_type` | `2` | The plan's starting point |
-| `quiz_answers` | `[0, 1, 1, 2, 1]` | So we can explain or recalculate the skin type |
+| `quiz_answers` | `[2, 0, 1, 1, 2, 1]` | The 6 quiz answers (tone chart first), so we can explain or recalculate the skin type |
 | `created_at` | `2026-12-03` | Added automatically |
 
 **Table `burn_logs`**: one row per person per beach day
@@ -74,7 +74,7 @@ flowchart TD
 
 ## 5. How the recommendation works
 
-**Inputs:** skin type (1–6) · UV at each hour · when you arrive · how long you stay · your goal · your burn log
+**Inputs:** skin type (1–6) · UV at each minute (Open-Meteo's hourly numbers, with a straight line drawn between hours) · when you arrive · how long you stay · your goal · your burn log
 
 **The rule:**
 1. **Base sun minutes** from skin type: 5, 10, 15, 20, 25, 30
@@ -83,11 +83,12 @@ flowchart TD
 4. **× Burn log:** red → ×0.67 · 3 "fine" days in a row → ×1.1 (never more than ×1.3) · painful → no sun at all until a "fine" day
 5. Round to 5 minutes. Under 5 → shade. Never more than 30 minutes in a row.
 6. Repeat: **sun → shade 20 min → pool 20 min → sunscreen**. Sunscreen also at the start and every 2 hours.
+7. During shade, the UV is checked again every 15 minutes.
 
 **Worked example:** skin type 2 · UV 4 at 9:00 · "light glow" · no burns
 → 10 × 1 × 0.75 × 1 = 7.5 → rounds to **10 minutes of sun**, then 20 minutes of shade, then 20 minutes in the pool, then sunscreen again.
 
-**Same day at 11:00, UV 8:** → 10 × **0** = 0 → **shade** until the UV drops below 8.
+**Same day at 11:00 am, UV 8:** → 10 × **0** = 0 → **shade** until the UV drops below 8.
 
 The code is in `lib/plan.ts`.
 

@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import { useSession } from "@/components/SessionProvider";
 import { Loading } from "@/components/Shell";
-import { SunLogo } from "@/components/SunLogo";
+import { Logo } from "@/components/Logo";
 import { errorText } from "@/lib/errors";
 
 type Mode = "signUp" | "logIn" | "forgot";
@@ -75,8 +75,8 @@ export default function Welcome() {
         {t.switchLang}
       </button>
       <div className="stack" style={{ alignItems: "center", textAlign: "center", gap: 10 }}>
-        <SunLogo size={120} />
-        <h1 style={{ fontSize: 46 }}>{t.appName}</h1>
+        <Logo width={280} alt="" />
+        <h1 style={{ fontSize: 52 }}>{t.appName}</h1>
         <p className="hand" style={{ fontSize: 26, color: "var(--sunset-dark)" }}>
           {t.handLine}
         </p>

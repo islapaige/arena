@@ -78,12 +78,12 @@ await step("welcome", async () => {
 
 await step("quiz", async () => {
   await page.waitForURL(/\/quiz\/?$/, { timeout: 15000 });
-  const picks = ["A veces me quemo", "Un poquito", "Castaño claro", "Café oscuro", "Algunas"];
+  const picks = ["Media", "A veces me quemo", "Un poquito", "Castaño claro", "Café oscuro", "Algunas"];
   for (let i = 0; i < picks.length; i++) {
     const btn = page.getByRole("button", { name: picks[i], exact: true });
     await btn.waitFor();
-    if (i === 0) await shot("quiz-question-1");
-    if (i === 3) await shot("quiz-eye-colors");
+    if (i === 0) await shot("quiz-skin-tone-chart");
+    if (i === 4) await shot("quiz-eye-colors");
     await btn.click();
   }
   await page.getByText("Tu tipo de piel").waitFor();
